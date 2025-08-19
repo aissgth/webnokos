@@ -1,0 +1,619 @@
+<!DOCTYPE html><html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AISS Store – Nokos, Noktel, Sewa Bot, Panel Ptero</title>
+  <meta name="description" content="Jual Nokos (Garansi/No Garansi), Noktel, Sewa Bot, dan Panel Pterodactyl. Tema feminine, animasi cantik, deteksi perangkat, form order & QRIS." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#fdf2f8; /* pink-50 */
+      --bg2:#faf5ff; /* purple-50 */
+      --accent:#ec4899; /* pink-500 */
+      --accent-2:#a78bfa; /* violet-400 */
+      --ink:#3b0764; /* violet-950 */
+      --muted:#6b7280; /* gray-500 */
+      --card:#ffffff;
+      --ring: #f0abfc; /* fuchsia-300 */
+      --shadow: 0 10px 30px rgba(172, 108, 190, .18);
+      --radius: 20px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;color:var(--ink);}
+    body{
+      background: radial-gradient(1200px 800px at 10% -10%, var(--bg2), transparent),
+                  radial-gradient(900px 700px at 110% 10%, var(--bg1), transparent),
+                  linear-gradient(180deg, #fff, #fff0);
+      min-height:100dvh;
+      overflow-x:hidden;
+    }
+    /* ---------- Loading Overlay ---------- */
+    #loader{position:fixed;inset:0;display:grid;place-items:center;z-index:9999;background:linear-gradient(135deg, var(--bg1), var(--bg2));}
+    .loader-card{width:min(420px, 90vw);aspect-ratio:1/1;border-radius:28px;background:var(--card);box-shadow:var(--shadow);display:grid;place-items:center;position:relative;overflow:hidden}
+    .spinner{width:220px;height:220px;border-radius:50%;position:relative;filter: drop-shadow(0 10px 20px rgba(236,72,153,.25));animation: floaty 3s ease-in-out infinite}
+    @keyframes floaty{50%{transform:translateY(-6px)}0%,100%{transform:translateY(0)}}
+    .petal{position:absolute;inset:0;border-radius:50%;border:10px solid transparent;border-top-color:var(--accent)}
+    .petal:nth-child(1){animation:spin 1.3s linear infinite}
+    .petal:nth-child(2){transform:rotate(120deg);border-top-color:var(--accent-2);animation:spin 1.8s linear infinite reverse}
+    .petal:nth-child(3){transform:rotate(240deg);border-top-color:#f472b6;animation:spin 2.2s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .loader-text{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);font-weight:700;letter-spacing:.8px;background:linear-gradient(90deg, var(--accent), #f472b6, var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent;animation: shimmer 2.5s linear infinite}
+    @keyframes shimmer{0%{filter:hue-rotate(0)}100%{filter:hue-rotate(360deg)}}/* ---------- Nav ---------- */
+.nav{position:sticky;top:0;backdrop-filter:saturate(140%) blur(8px);z-index:30}
+.nav-wrap{max-width:1200px;margin-inline:auto;display:flex;gap:14px;align-items:center;justify-content:space-between;padding:14px 18px}
+.brand{display:flex;gap:10px;align-items:center;font-weight:800}
+.brand .dot{width:12px;height:12px;border-radius:50%;background:linear-gradient(90deg,var(--accent),var(--accent-2));box-shadow:0 0 0 6px rgba(236,72,153,.15)}
+.nav a{color:var(--ink);text-decoration:none;font-weight:600;opacity:.9}
+.nav .right{display:flex;gap:14px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 16px;border-radius:999px;border:0;cursor:pointer;font-weight:700;transition:.2s;box-shadow:var(--shadow)}
+.btn-primary{background:linear-gradient(90deg, var(--accent), #f472b6, var(--accent-2));color:#fff}
+.btn-primary:hover{transform:translateY(-1px)}
+.ghost{background:#fff;border:2px solid #fbcfe8;color:#be185d}
+
+/* ---------- Hero ---------- */
+.hero{max-width:1200px;margin:30px auto;padding:24px 18px;display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:center}
+.hero h1{font-size:clamp(28px, 4vw, 48px);line-height:1.1;margin:0}
+.hero p{color:var(--muted);margin:10px 0 18px}
+.glow{position:relative}
+.glow::after{content:"";position:absolute;inset:-18px;z-index:-1;border-radius:28px;background:radial-gradient(600px 200px at 10% 10%, rgba(236,72,153,.25), transparent),radial-gradient(600px 200px at 90% 10%, rgba(167,139,250,.25), transparent)}
+.image-card{aspect-ratio:4/3;border-radius:28px;background:linear-gradient(135deg,#fff, #ffe4f5);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.float-hearts{position:absolute;inset:0}
+.heart{position:absolute;width:22px;height:22px;opacity:.8;animation: rise 6s ease-in infinite}
+.heart::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 30%, #fff, #f9a8d4 50%, #ec4899 70%);clip-path:path("M10.5 3 C 13 -1, 22 -1, 22 7 C 22 14, 10.5 19, 10.5 22 C 10.5 19, -1 14, -1 7 C -1 -1, 8 -1, 10.5 3 Z")}
+@keyframes rise{0%{transform:translateY(40px) scale(.9)}100%{transform:translateY(-140%) scale(1.1);opacity:0}}
+
+/* ---------- Sections ---------- */
+section{max-width:1200px;margin:30px auto;padding:24px 18px}
+.section-title{font-size:clamp(22px,3vw,32px);margin:0 0 8px}
+.section-sub{color:var(--muted);margin:0 0 18px}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media (max-width:1000px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}}
+@media (max-width:680px){.grid{grid-template-columns:1fr}}
+
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;position:relative;overflow:hidden}
+.card .tag{position:absolute;right:12px;top:12px;padding:6px 10px;border-radius:999px;background:rgba(236,72,153,.1);color:var(--accent);font-weight:700;font-size:12px}
+.price{font-size:28px;font-weight:800;margin:10px 0}
+ul.clean{list-style:none;padding:0;margin:0;display:grid;gap:10px;color:#444}
+ul.clean li{display:flex;gap:8px;align-items:flex-start}
+.dot-ok{width:10px;height:10px;border-radius:50%;background:linear-gradient(90deg, var(--accent), var(--accent-2));margin-top:7px}
+
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.badge{padding:8px 12px;border-radius:999px;background:#faf5ff;color:#6d28d9;font-weight:700;font-size:12px}
+
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+
+/* ---------- Table ---------- */
+table{width:100%;border-collapse:collapse;border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+th,td{padding:12px 14px;text-align:left}
+thead th{background:#fde2f2}
+tbody tr:nth-child(odd){background:#fff}
+tbody tr:nth-child(even){background:#fff7fb}
+
+/* ---------- Footer ---------- */
+footer{margin-top:40px;padding:26px 18px;background:linear-gradient(180deg, #fff, #fee2f2);text-align:center;color:#6b7280}
+
+/* ---------- Chips & counters ---------- */
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{padding:8px 12px;border-radius:999px;background:rgba(167,139,250,.14);color:#6d28d9;font-weight:700;font-size:12px}
+.counter{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:#fff;box-shadow:var(--shadow)}
+
+/* ---------- Reveal animation ---------- */
+.reveal{opacity:0;transform:translateY(12px);transition:.5s ease}
+.reveal.on{opacity:1;transform:none}
+
+/* ---------- Forms ---------- */
+form.order{display:grid;gap:12px;max-width:780px}
+.field{display:grid;gap:8px}
+.field label{font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:680px){.two{grid-template-columns:1fr}}
+input[type=text], input[type=number], input[type=email], select, textarea{padding:12px 14px;border-radius:14px;border:2px solid #f5d0fe;background:#fff;outline:none}
+textarea{min-height:96px}
+.summary{background:#fff;border:2px dashed #fbcfe8;border-radius:16px;padding:12px}
+.pay-card{display:grid;gap:12px;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px}
+.pay-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.copy{cursor:pointer;border:0;border-radius:999px;padding:8px 12px;background:#fee2f2}
+
+  </style>
+</head>
+<body>
+  <!-- Loading screen -->
+  <div id="loader" aria-label="Memuat halaman">
+    <div class="loader-card">
+      <div class="spinner" aria-hidden="true">
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+      </div>
+      <div class="loader-text">Mempercantik halaman…</div>
+    </div>
+  </div>  <!-- Navigation -->  <div class="nav">
+    <div class="nav-wrap">
+      <div class="brand">
+        <span class="dot"></span>
+        <span>AISS <span style="color:var(--accent)">Store</span></span>
+      </div>
+      <div class="right">
+        <a href="#produk">Produk</a>
+        <a href="#panel">Panel</a>
+        <a href="#order">Order</a>
+        <a href="#faq">FAQ</a>
+        <button class="btn btn-primary" onclick="orderWhatsApp('Halo! Saya mau tanya produk di AISS Store.')">Chat Admin</button>
+      </div>
+    </div>
+  </div>  <!-- Hero -->  <section class="hero">
+    <div class="glow reveal">
+      <h1>Toko Digital Serba Ada<br/>untuk kebutuhan kamu ✨</h1>
+      <p>Jual <strong>Nokos</strong> (Garansi / No Garansi), <strong>Noktel</strong>, <strong>Sewa Bot</strong>, dan <strong>Panel Pterodactyl</strong>. Tema cantik, transaksi gampang, fast respon.</p>
+      <div class="chips">
+        <div class="chip">Aman & Transparan</div>
+        <div class="chip">Garansi Sesuai Ketentuan</div>
+        <div class="counter" id="deviceChip">Perangkat kamu: —</div>
+      </div>
+      <div class="cta" style="margin-top:16px">
+        <button class="btn btn-primary" onclick="scrollToId('produk')">Lihat Produk</button>
+        <button class="btn ghost" onclick="orderWhatsApp('Halo! Saya mau pesan sekarang di AISS Store.')">Pesan Cepat</button>
+      </div>
+    </div>
+    <div class="image-card reveal" aria-hidden="true">
+      <div class="float-hearts" id="hearts"></div>
+    </div>
+  </section>  <!-- Produk -->  <section id="produk">
+    <h2 class="section-title">Produk Populer</h2>
+    <p class="section-sub">Pilih paket favoritmu. Harga bisa menyesuaikan stok & promo.</p><div class="grid">
+  <!-- Nokos No Garansi -->
+  <div class="card reveal">
+    <span class="tag">Hemat</span>
+    <h3>Nokos <small style="color:var(--muted);font-weight:600">(No Garansi)</small></h3>
+    <div class="price">Rp 2.000 / akun</div>
+    <ul class="clean">
+      <li><span class="dot-ok"></span><span>Format: OTP siap pakai</span></li>
+      <li><span class="dot-ok"></span><span>Penggantian: -</span></li>
+      <li><span class="dot-ok"></span><span>Estimasi kirim: 1–10 menit</span></li>
+    </ul>
+    <div class="row">
+      <span class="badge">Bulk diskon</span>
+      <span class="badge">Auto fast</span>
+    </div>
+    <div class="cta" style="margin-top:14px">
+      <button class="btn btn-primary" onclick="orderWhatsApp('Saya ingin pesan Nokos No Garansi. Jumlah: ...')">Pesan via WhatsApp</button>
+    </div>
+  </div>
+
+  <!-- Nokos Garansi -->
+  <div class="card reveal">
+    <span class="tag">Best Seller</span>
+    <h3>Nokos <small style="color:var(--muted);font-weight:600">(Garansi)</small></h3>
+    <div class="price">Rp 5.000 / akun</div>
+    <ul class="clean">
+      <li><span class="dot-ok"></span><span>Garansi 24 jam setelah diterima</span></li>
+      <li><span class="dot-ok"></span><span>Penggantian 1x jika invalid</span></li>
+      <li><span class="dot-ok"></span><span>Estimasi kirim: 1–10 menit</span></li>
+    </ul>
+    <div class="row">
+      <span class="badge">Support claim</span>
+      <span class="badge">Aman</span>
+    </div>
+    <div class="cta" style="margin-top:14px">
+      <button class="btn btn-primary" onclick="orderWhatsApp('Saya ingin pesan Nokos Garansi. Jumlah: ...')">Pesan via WhatsApp</button>
+    </div>
+  </div>
+
+  <!-- Noktel -->
+  <div class="card reveal">
+    <span class="tag">Ready</span>
+    <h3>Noktel</h3>
+    <div class="price">Rp 7.000 / nomor</div>
+    <ul class="clean">
+      <li><span class="dot-ok"></span><span>Nomor telepon virtual</span></li>
+      <li><span class="dot-ok"></span><span>Untuk verifikasi berbagai layanan</span></li>
+      <li><span class="dot-ok"></span><span>Garansi OTP masuk</span></li>
+    </ul>
+    <div class="row">
+      <span class="badge">Multi-platform</span>
+      <span class="badge">Fast OTP</span>
+    </div>
+    <div class="cta" style="margin-top:14px">
+      <button class="btn btn-primary" onclick="orderWhatsApp('Saya ingin pesan Noktel. Jumlah: ...')">Pesan via WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+  </section>  <!-- Order + QRIS -->  <section id="order">
+    <h2 class="section-title">Order Sekarang</h2>
+    <p class="section-sub">Isi form di bawah. Total harga otomatis, bisa bayar via QRIS atau chat admin.</p><form class="order card reveal" id="orderForm" onsubmit="submitOrder(event)">
+  <div class="two">
+    <div class="field">
+      <label for="nama">Nama</label>
+      <input id="nama" type="text" placeholder="Nama lengkap" required />
+    </div>
+    <div class="field">
+      <label for="kontak">Kontak (Email/WA)</label>
+      <input id="kontak" type="text" placeholder="contoh: 628xx atau email" required />
+    </div>
+  </div>
+
+  <div class="two">
+    <div class="field">
+      <label for="produk">Produk</label>
+      <select id="produk" required>
+        <option value="nokos_nogar">Nokos (No Garansi)</option>
+        <option value="nokos_gar">Nokos (Garansi)</option>
+        <option value="noktel">Noktel</option>
+        <option value="bot_basic">Sewa Bot – Basic (30.000/bln)</option>
+        <option value="bot_pro">Sewa Bot – Pro (60.000/bln)</option>
+        <option value="bot_ultra">Sewa Bot – Ultra (120.000/bln)</option>
+        <option value="ptero_lite">Panel Ptero – Lite (8.000/bln)</option>
+        <option value="ptero_basic">Panel Ptero – Basic (15.000/bln)</option>
+        <option value="ptero_pro">Panel Ptero – Pro (30.000/bln)</option>
+        <option value="ptero_ultra">Panel Ptero – Ultra (60.000/bln)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="qty">Jumlah</label>
+      <input id="qty" type="number" min="1" value="1" required />
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="catatan">Catatan (opsional)</label>
+    <textarea id="catatan" placeholder="Contoh: username bot/panel, kebutuhan khusus, dll."></textarea>
+  </div>
+
+  <div class="summary" id="ringkasan">
+    <div><strong>Ringkasan:</strong> <span id="sumTitle">-</span></div>
+    <div>Harga satuan: <strong id="sumHarga">Rp 0</strong></div>
+    <div>Qty: <strong id="sumQty">1</strong></div>
+    <div>Total: <strong id="sumTotal">Rp 0</strong></div>
+  </div>
+
+  <div class="pay-card">
+    <h3 style="margin:0">Pembayaran</h3>
+    <div class="pay-row">
+      <button type="button" class="btn btn-primary" onclick="payQRIS()">Bayar via QRIS</button>
+      <button type="button" class="btn ghost" onclick="orderWhatsApp(buildMessage())">Chat Admin</button>
+    </div>
+    <div id="qrisBox" style="display:none">
+      <p class="section-sub" style="margin:6px 0">Scan QR di bawah untuk membayar total. Setelah bayar, kirim bukti via WhatsApp agar diproses.</p>
+      <div style="display:grid;place-items:center;gap:10px">
+        <img id="qrisImg" alt="QRIS" style="width:220px;height:220px;border-radius:16px;box-shadow:var(--shadow);background:#fff"/>
+        <div class="pay-row">
+          <span id="totalCopy" class="counter"></span>
+          <button type="button" class="copy" onclick="copyTotal()">Salin Total</button>
+          <button type="button" class="copy" onclick="downloadQR()">Unduh QR</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta" style="margin-top:10px">
+    <button class="btn btn-primary" type="submit">Kirim Order</button>
+    <button class="btn ghost" type="reset">Reset</button>
+  </div>
+</form>
+
+  </section>  <!-- Sewa Bot -->  <section id="sewa-bot">
+    <h2 class="section-title">Sewa Bot</h2>
+    <p class="section-sub">Paket bulanan, cocok untuk jualan & komunitas.</p>
+    <div class="grid">
+      <div class="card reveal">
+        <span class="tag">Starter</span>
+        <h3>Bot Basic</h3>
+        <div class="price">Rp 30.000 / bulan</div>
+        <ul class="clean">
+          <li><span class="dot-ok"></span><span>Fitur umum (menu, stiker, toimg, dll.)</span></li>
+          <li><span class="dot-ok"></span><span>1 grup + 100 contacts</span></li>
+          <li><span class="dot-ok"></span><span>Support 08.00–22.00</span></li>
+        </ul>
+        <div class="cta" style="margin-top:14px">
+          <button class="btn btn-primary" onclick="orderWhatsApp('Saya ingin sewa Bot Basic 30rb/bulan.')">Pesan via WhatsApp</button>
+        </div>
+      </div>
+      <div class="card reveal">
+        <span class="tag">Recommended</span>
+        <h3>Bot Pro</h3>
+        <div class="price">Rp 60.000 / bulan</div>
+        <ul class="clean">
+          <li><span class="dot-ok"></span><span>Semua fitur Basic + auto-reply advance</span></li>
+          <li><span class="dot-ok"></span><span>3 grup + 500 contacts</span></li>
+          <li><span class="dot-ok"></span><span>Uptime 99% + monitor</span></li>
+        </ul>
+        <div class="cta" style="margin-top:14px">
+          <button class="btn btn-primary" onclick="orderWhatsApp('Saya ingin sewa Bot Pro 60rb/bulan.')">Pesan via WhatsApp</button>
+        </div>
+      </div>
+      <div class="card reveal">
+        <span class="tag">Business</span>
+        <h3>Bot Ultra</h3>
+        <div class="price">Rp 120.000 / bulan</div>
+        <ul class="clean">
+          <li><span class="dot-ok"></span><span>Custom command + integrasi API</span></li>
+          <li><span class="dot-ok"></span><span>10 grup + tak terbatas contacts</span></li>
+          <li><span class="dot-ok"></span><span>Prioritas support</span></li>
+        </ul>
+        <div class="cta" style="margin-top:14px">
+          <button class="btn btn-primary" onclick="orderWhatsApp('Saya ingin sewa Bot Ultra 120rb/bulan.')">Pesan via WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </section>  <!-- Panel Pterodactyl -->  <section id="panel">
+    <h2 class="section-title">Panel Pterodactyl</h2>
+    <p class="section-sub">Server hemat untuk host bot / web kamu.</p>
+    <div class="card reveal">
+      <div style="display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start">
+        <div style="flex:1;min-width:260px">
+          <table>
+            <thead>
+              <tr>
+                <th>Paket</th>
+                <th>CPU</th>
+                <th>RAM</th>
+                <th>Disk</th>
+                <th>Harga/bln</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Lite</td><td>30%</td><td>1 GB</td><td>5 GB</td><td>Rp 8.000</td></tr>
+              <tr><td>Basic</td><td>50%</td><td>2 GB</td><td>10 GB</td><td>Rp 15.000</td></tr>
+              <tr><td>Pro</td><td>80%</td><td>4 GB</td><td>20 GB</td><td>Rp 30.000</td></tr>
+              <tr><td>Ultra</td><td>100%</td><td>8 GB</td><td>40 GB</td><td>Rp 60.000</td></tr>
+            </tbody>
+          </table>
+          <div class="row">
+            <span class="badge">Lokasi: SG/ID</span>
+            <span class="badge">Panel Pterodactyl</span>
+            <span class="badge">Support PM2 / Docker</span>
+          </div>
+        </div>
+        <div style="flex:1;min-width:260px">
+          <h3>Keuntungan Panel</h3>
+          <ul class="clean">
+            <li><span class="dot-ok"></span><span>Uptime tinggi, monitoring</span></li>
+            <li><span class="dot-ok"></span><span>Akses file manager & console</span></li>
+            <li><span class="dot-ok"></span><span>Dukungan Node, Python, PHP</span></li>
+          </ul>
+          <div class="cta" style="margin-top:14px">
+            <button class="btn btn-primary" onclick="orderWhatsApp('Saya ingin sewa Panel Pterodactyl. Paket: ...')">Pesan via WhatsApp</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>  <!-- FAQ & Ketentuan -->  <section id="faq">
+    <h2 class="section-title">FAQ & Ketentuan</h2>
+    <p class="section-sub">Baca sebelum transaksi ya ✨</p><div class="grid">
+  <div class="card reveal">
+    <h3>Ketentuan Umum</h3>
+    <ul class="clean">
+      <li><span class="dot-ok"></span><span>Harga dapat berubah sesuai stok/promo tanpa pemberitahuan.</span></li>
+      <li><span class="dot-ok"></span><span>Order = setuju dengan ketentuan di halaman ini.</span></li>
+      <li><span class="dot-ok"></span><span>Garansi hanya untuk produk bertanda garansi & sesuai deskripsi.</span></li>
+    </ul>
+  </div>
+
+  <div class="card reveal">
+    <h3>Garansi Produk</h3>
+    <ul class="clean">
+      <li><span class="dot-ok"></span><span>Nokos Garansi: 24 jam sejak diterima, penggantian 1x jika invalid.</span></li>
+      <li><span class="dot-ok"></span><span>Noktel: garansi OTP masuk, bukan bisa dipakai berbulan-bulan.</span></li>
+      <li><span class="dot-ok"></span><span>Video bukti saat pertama cek/claim sangat disarankan.</span></li>
+    </ul>
+  </div>
+
+  <div class="card reveal">
+    <h3>Pembayaran & Proses</h3>
+    <ul class="clean">
+      <li><span class="dot-ok"></span><span>Metode: QRIS/e-wallet/transfer (tanya admin).</span></li>
+      <li><span class="dot-ok"></span><span>Estimasi kirim 1–10 menit saat online.</span></li>
+      <li><span class="dot-ok"></span><span>Refund hanya jika stok kosong & belum diproses.</span></li>
+    </ul>
+  </div>
+</div>
+
+  </section>  <footer>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center">
+      <span class="counter" id="visitCounter">Statistik: memuat…</span>
+      <span>© <span id="year"></span> AISS Store • Cantik, cepat, aman</span>
+    </div>
+  </footer>  <script>
+    /* ===================== CONFIG =====================
+       Ubah nomor WhatsApp owner di sini. Format: 62xxxxxxxxxxx
+    ==================================================== */
+    const OWNER_WA = '6287831914759'; // ganti dengan nomor kamu
+
+    // ======= Pricing Map (IDR) =======
+    const PRICING = {
+      nokos_nogar: 2000,
+      nokos_gar: 5000,
+      noktel: 7000,
+      bot_basic: 30000,
+      bot_pro: 60000,
+      bot_ultra: 120000,
+      ptero_lite: 8000,
+      ptero_basic: 15000,
+      ptero_pro: 30000,
+      ptero_ultra: 60000,
+    };
+
+    const LABELS = {
+      nokos_nogar: 'Nokos (No Garansi)',
+      nokos_gar: 'Nokos (Garansi)',
+      noktel: 'Noktel',
+      bot_basic: 'Sewa Bot – Basic',
+      bot_pro: 'Sewa Bot – Pro',
+      bot_ultra: 'Sewa Bot – Ultra',
+      ptero_lite: 'Panel Pterodactyl – Lite',
+      ptero_basic: 'Panel Pterodactyl – Basic',
+      ptero_pro: 'Panel Pterodactyl – Pro',
+      ptero_ultra: 'Panel Pterodactyl – Ultra',
+    };
+
+    function rupiah(n){
+      return new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);
+    }
+
+    /* ==================================================
+       Loading overlay: di-hide setelah konten siap
+    ================================================== */
+    window.addEventListener('load', () => {
+      setTimeout(() => document.getElementById('loader').style.display = 'none', 800);
+    });
+
+    /* ==================================================
+       Hero hearts floating (cute vibes)
+    ================================================== */
+    const heartsWrap = document.getElementById('hearts');
+    function spawnHearts(){
+      for(let i=0;i<20;i++){
+        const h=document.createElement('div');
+        h.className='heart';
+        h.style.left = Math.random()*100+'%';
+        h.style.bottom = '-30px';
+        h.style.animationDelay = (Math.random()*4)+'s';
+        h.style.opacity = 0.5 + Math.random()*0.5;
+        heartsWrap.appendChild(h);
+      }
+    }
+    spawnHearts();
+
+    /* ==================================================
+       Scroll reveal
+    ================================================== */
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('on'); });
+    },{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+    /* ==================================================
+       WhatsApp helper
+    ================================================== */
+    function orderWhatsApp(text){
+      const url = `https://wa.me/${OWNER_WA}?text=${encodeURIComponent(text)}`;
+      window.open(url, '_blank');
+    }
+    window.orderWhatsApp = orderWhatsApp;
+
+    function scrollToId(id){
+      document.getElementById(id)?.scrollIntoView({behavior:'smooth'});
+    }
+
+    /* ==================================================
+       Order form logic
+    ================================================== */
+    const form = document.getElementById('orderForm');
+    const elProduk = document.getElementById('produk');
+    const elQty = document.getElementById('qty');
+    const elNama = document.getElementById('nama');
+    const elKontak = document.getElementById('kontak');
+    const elCatatan = document.getElementById('catatan');
+    const sumTitle = document.getElementById('sumTitle');
+    const sumHarga = document.getElementById('sumHarga');
+    const sumQty = document.getElementById('sumQty');
+    const sumTotal = document.getElementById('sumTotal');
+    const totalCopy = document.getElementById('totalCopy');
+    const qrisImg = document.getElementById('qrisImg');
+    const qrisBox = document.getElementById('qrisBox');
+
+    function refreshSummary(){
+      const key = elProduk.value;
+      const qty = Math.max(1, parseInt(elQty.value||'1',10));
+      const harga = PRICING[key]||0;
+      const total = harga * qty;
+      sumTitle.textContent = LABELS[key]||'-';
+      sumHarga.textContent = rupiah(harga);
+      sumQty.textContent = qty;
+      sumTotal.textContent = rupiah(total);
+      totalCopy.textContent = `Total dibayar: ${rupiah(total)}`;
+      return {key, qty, harga, total};
+    }
+
+    function buildMessage(){
+      const {key, qty, harga, total} = refreshSummary();
+      const lines = [
+        'Halo Admin AISS Store, saya ingin order:',
+        `Produk: ${LABELS[key]}`,
+        `Harga: ${rupiah(harga)} x ${qty} = ${rupiah(total)}`,
+        `Nama: ${elNama.value}`,
+        `Kontak: ${elKontak.value}`,
+        `Catatan: ${elCatatan.value||'-'}`,
+        '',
+        'Mohon konfirmasi ya 💖'
+      ];
+      return lines.join('\n');
+    }
+
+    function submitOrder(e){
+      e.preventDefault();
+      orderWhatsApp(buildMessage());
+    }
+
+    elProduk.addEventListener('change', refreshSummary);
+    elQty.addEventListener('input', refreshSummary);
+    refreshSummary();
+
+    // ========== QRIS (client-side QR static) ==========
+    function payQRIS(){
+      const { total } = refreshSummary();
+      // Payload sederhana: ganti dengan payload QRIS merchant kamu bila sudah punya
+      const payload = `Pembayaran QRIS AISS Store | Total ${total}`;
+      const url = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(payload)}`;
+      qrisImg.src = url;
+      qrisBox.style.display = 'block';
+      qrisBox.scrollIntoView({behavior:'smooth'});
+    }
+
+    function copyTotal(){
+      const { total } = refreshSummary();
+      navigator.clipboard.writeText(String(total));
+    }
+
+    function downloadQR(){
+      const a = document.createElement('a');
+      a.href = qrisImg.src;
+      a.download = 'qris-aiss-store.png';
+      a.click();
+    }
+
+    /* ==================================================
+       Device detection & unique-visitor counter (client-side)
+       (Tanpa backend = hitungan lokal per perangkat)
+    ================================================== */
+    function uuid(){
+      return ([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g, c =>
+        (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16)
+      );
+    }
+
+    const KEY_ID = 'aiss_device_id';
+    const KEY_VISIT = 'aiss_visit_count';
+    const KEY_FIRST = 'aiss_first_seen';
+    let deviceId = localStorage.getItem(KEY_ID);
+    if(!deviceId){ deviceId = uuid(); localStorage.setItem(KEY_ID, deviceId); localStorage.setItem(KEY_FIRST, String(Date.now())); }
+    const visits = (parseInt(localStorage.getItem(KEY_VISIT)||'0',10) + 1);
+    localStorage.setItem(KEY_VISIT, String(visits));
+
+    const deviceChip = document.getElementById('deviceChip');
+    const info = { ua: navigator.userAgent, platform: navigator.platform, width: window.screen.width, height: window.screen.height };
+    deviceChip.textContent = `Perangkat: ${info.platform || 'Unknown'} • ${info.width}×${info.height}`;
+
+    const visitCounter = document.getElementById('visitCounter');
+    const firstSeen = new Date(parseInt(localStorage.getItem(KEY_FIRST)||Date.now(),10));
+    visitCounter.textContent = `Kunjungan pada perangkat ini: ${visits}× • pertama kali: ${firstSeen.toLocaleDateString()}`;
+
+    /* OPTIONAL – integrasi counter global (ganti URL_ENDPOINT)
+    (async ()=>{
+      const URL_ENDPOINT = 'https://contoh-endpoint-kamu.com/counter';
+      try{
+        await fetch(URL_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body: JSON.stringify({ deviceId, ua:info.ua, platform:info.platform, size:`${info.width}x${info.height}` })});
+      }catch(e){}
+    })();
+    */
+
+    /* ==================================================
+       Misc
+    ================================================== */
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script></body>
+</html>
